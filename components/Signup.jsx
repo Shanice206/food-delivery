@@ -16,38 +16,32 @@ const[loading,setLoading]=useState("")
 const[success,setSuccess]=useState("")
 const[error,setError]=useState("")
 
-const handlesubmit=async(e)={
-   e.preventDefault()
 
+  // create a function to handle data submission
+    const handlesubmit=async(e)=>{
+      e.preventDefault() 
 
+      // set loading
+      setLoading("Welcome to Cicy's Grocery shop...")
 
-// setloading
-setLoading=("Please wait to access Shan's Food Market")
+      // create a formdata
+      const formData=new FormData()
+      formData.append("username",username)
+      formData.append("email",email)
+      formData.append("password",password)
+      formData.append("phone",phone)
 
-
-const formData=new FormData()
-formData.append("username",username)
-formData.append("email",email)
-formData.append("phone",phone)
-formData.append("password",password)
-
-
-try {
-    const response=await.axios.post("http://mambashanice.alwaysdata.net/api/signin",formData")
-    setSuccess(response.data.message)
-    setLoading("")
-    console.log(response)
-
-else{
-    setLoading("")
-    setError(response.data.message)
-}
-    
-} catch (error) {
-    setError(error.message)
-    setLoading("")
-}
-}
+      // submit the details
+      try{
+      const response=await axios.post("http://mambashanice.alwaysdata.net/api/signup",formData)
+      setSuccess(response.data.Message)
+      setLoading("")
+      console.log(response)
+      }catch (error){
+          setError(error.Message)
+          setLoading("")
+      }
+    }
 return(
     <div className="row-mt-4 justify-content-center">
         <div className="col-md-6 card shadow p-4">
@@ -64,9 +58,11 @@ return(
                 <input type="email" placeholder="Email" className="form-control" onChange={(e)=>setEmail(e.target.value)}required /> <br/>
                 <input type="phone" placeholder="Contact" className="form-control" onChange={(e)=>setPhone(e.target.value)}required/> <br/>
                 <input type="password" placeholder="Password" className="form-control" onChange={(e)=>setPassword(e.target.value)} required />
+                <input type="submit" value="Signup" className="btn btn-outline dark"w-100/>
+                 </form>
                 Already have an account<br/>
                 <Link to="Sign In">Signin</Link>
-            </form>
+           
          
         </div>
     </div>
